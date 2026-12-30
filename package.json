@@ -1,0 +1,6 @@
+{
+  "name": "desenhe-que-eu-adivinho",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test testes/*.test.js" }
+}

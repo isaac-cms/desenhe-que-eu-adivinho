@@ -1,0 +1,35 @@
+name: treino
+
+# Baixa os desenhos, treina a rede do zero, confere e guarda o modelo no repositório.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["treino/**", ".github/workflows/treino.yml"]
+
+permissions:
+  contents: write
+
+concurrency: treino
+
+jobs:
+  treinar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r treino/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: python treino/treinar.py
+      - name: Conferir se o JavaScript dá os mesmos números
+        run: node --test testes/*.test.js
+      - name: Guardar o modelo novo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modelo
+          git diff --cached --quiet || git commit --message "modelo: novo treino"
+          git pull --rebase
+          git push

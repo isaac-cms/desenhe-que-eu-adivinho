@@ -1,0 +1,20 @@
+name: testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Aguardar o primeiro modelo
+        id: modelo
+        run: test -f modelo/pesos.bin && echo "pronto=sim" >> "$GITHUB_OUTPUT" || echo "O primeiro treino ainda não terminou."
+      - if: steps.modelo.outputs.pronto == 'sim'
+        run: node --test testes/*.test.js
