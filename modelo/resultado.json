@@ -1,0 +1,101 @@
+{
+ "data": "2026-12-31",
+ "desenhos": {
+  "treino": 288000,
+  "ajuste": 36000,
+  "prova": 36000
+ },
+ "parametros": 81854,
+ "acerto_na_prova": 0.9461,
+ "acerto_entre_tres": 0.9878,
+ "acerto_por_classe": {
+  "um envelope": 0.9917,
+  "uma maçã": 0.9783,
+  "uma escada": 0.975,
+  "uma bicicleta": 0.9742,
+  "um sol": 0.9742,
+  "um carro": 0.9733,
+  "um barco": 0.9725,
+  "um caracol": 0.9708,
+  "uma casa": 0.97,
+  "uma borboleta": 0.9642,
+  "uma cadeira": 0.9617,
+  "um sorvete": 0.9617,
+  "um peixe": 0.9592,
+  "uma estrela": 0.9558,
+  "um relógio": 0.9533,
+  "uma pizza": 0.9533,
+  "uma flor": 0.9508,
+  "um elefante": 0.9467,
+  "um violão": 0.9467,
+  "um avião": 0.9433,
+  "uma árvore": 0.94,
+  "uma tesoura": 0.9392,
+  "um guarda-chuva": 0.9375,
+  "um gato": 0.93,
+  "um par de óculos": 0.925,
+  "um cogumelo": 0.9225,
+  "uma nuvem": 0.9158,
+  "uma banana": 0.8975,
+  "uma chave": 0.8808,
+  "uma lua": 0.8183
+ },
+ "trocas_mais_comuns": [
+  {
+   "era": "uma banana",
+   "disse": "uma lua",
+   "vezes": 99
+  },
+  {
+   "era": "uma lua",
+   "disse": "uma banana",
+   "vezes": 73
+  },
+  {
+   "era": "uma lua",
+   "disse": "um relógio",
+   "vezes": 39
+  },
+  {
+   "era": "uma chave",
+   "disse": "um violão",
+   "vezes": 39
+  },
+  {
+   "era": "um cogumelo",
+   "disse": "uma árvore",
+   "vezes": 33
+  },
+  {
+   "era": "um cogumelo",
+   "disse": "um guarda-chuva",
+   "vezes": 32
+  },
+  {
+   "era": "uma lua",
+   "disse": "uma pizza",
+   "vezes": 29
+  },
+  {
+   "era": "um par de óculos",
+   "disse": "uma bicicleta",
+   "vezes": 29
+  }
+ ],
+ "historico": [
+  0.7477,
+  0.8637,
+  0.8978,
+  0.9197,
+  0.9245,
+  0.9308,
+  0.9326,
+  0.9358,
+  0.9412,
+  0.9432,
+  0.9453,
+  0.9466,
+  0.9474,
+  0.9474
+ ]
+}

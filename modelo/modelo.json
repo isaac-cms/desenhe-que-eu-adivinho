@@ -1,0 +1,107 @@
+{
+ "classes": [
+  "um avião",
+  "uma maçã",
+  "uma banana",
+  "uma bicicleta",
+  "uma borboleta",
+  "um carro",
+  "um gato",
+  "uma cadeira",
+  "um relógio",
+  "uma nuvem",
+  "um elefante",
+  "um envelope",
+  "um par de óculos",
+  "um peixe",
+  "uma flor",
+  "um violão",
+  "uma casa",
+  "um sorvete",
+  "uma chave",
+  "uma escada",
+  "uma lua",
+  "um cogumelo",
+  "uma pizza",
+  "um barco",
+  "uma tesoura",
+  "um caracol",
+  "uma estrela",
+  "um sol",
+  "uma árvore",
+  "um guarda-chuva"
+ ],
+ "camadas": {
+  "formas1.weight": {
+   "inicio": 0,
+   "formato": [
+    16,
+    1,
+    5,
+    5
+   ]
+  },
+  "formas1.bias": {
+   "inicio": 400,
+   "formato": [
+    16
+   ]
+  },
+  "formas2.weight": {
+   "inicio": 416,
+   "formato": [
+    32,
+    16,
+    3,
+    3
+   ]
+  },
+  "formas2.bias": {
+   "inicio": 5024,
+   "formato": [
+    32
+   ]
+  },
+  "formas3.weight": {
+   "inicio": 5056,
+   "formato": [
+    64,
+    32,
+    3,
+    3
+   ]
+  },
+  "formas3.bias": {
+   "inicio": 23488,
+   "formato": [
+    64
+   ]
+  },
+  "resumo.weight": {
+   "inicio": 23552,
+   "formato": [
+    96,
+    576
+   ]
+  },
+  "resumo.bias": {
+   "inicio": 78848,
+   "formato": [
+    96
+   ]
+  },
+  "decisao.weight": {
+   "inicio": 78944,
+   "formato": [
+    30,
+    96
+   ]
+  },
+  "decisao.bias": {
+   "inicio": 81824,
+   "formato": [
+    30
+   ]
+  }
+ }
+}
