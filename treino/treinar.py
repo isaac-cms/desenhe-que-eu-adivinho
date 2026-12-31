@@ -4,8 +4,9 @@ import json
 import os
 import random
 from concurrent.futures import ProcessPoolExecutor
-from datetime import UTC, datetime
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import torch
@@ -118,7 +119,7 @@ def main() -> None:
     trocas.fill_diagonal_(0)
     piores = [divmod(posicao.item(), len(nomes)) for posicao in trocas.flatten().topk(8).indices]
     metricas = {
-        "data": datetime.now(UTC).date().isoformat(),
+        "data": datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat(),
         "desenhos": {nome: len(valor) for nome, valor in y.items()},
         "parametros": sum(peso.numel() for peso in rede.parameters()),
         "acerto_na_prova": round(certas.float().mean().item(), 4),

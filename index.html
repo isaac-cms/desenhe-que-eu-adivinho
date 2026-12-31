@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desenhe que eu adivinho</title>
+  <meta name="description" content="Desenhe na tela e veja uma rede neural treinada do zero adivinhar o que é, traço por traço, mostrando como ela pensa.">
+  <meta name="theme-color" content="#cbb8ff">
+  <meta property="og:title" content="Desenhe que eu adivinho">
+  <meta property="og:description" content="Uma rede neural tenta adivinhar o seu desenho, traço por traço.">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/shantell-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main>
+    <section class="mesa">
+      <div class="mesa__desenho">
+        <h1>Desenhe que eu adivinho</h1>
+        <p class="tarefa" id="tarefa">Desenhe uma casa. Ou o que quiser.</p>
+        <div class="papel">
+          <canvas id="papel" aria-label="Área para desenhar com o mouse, a caneta ou o dedo"></canvas>
+          <p class="dica" id="dica">Desenhe aqui</p>
+        </div>
+        <div class="botoes">
+          <button type="button" id="desfazer" disabled>Desfazer</button>
+          <button type="button" id="limpar" disabled>Limpar</button>
+          <button type="button" id="outra">Outra ideia</button>
+          <button type="button" class="cheio" id="desafio">Desafio de 60 segundos</button>
+        </div>
+      </div>
+
+      <div class="mesa__palpite">
+        <p class="fala" id="fala" role="status">Abrindo os olhos…</p>
+        <ol class="chances" id="chances" aria-label="Palpites da rede"></ol>
+        <p class="placar" id="placar" hidden></p>
+      </div>
+    </section>
+
+    <section class="bloco">
+      <div class="duas">
+        <h2>Por dentro da cabeça dela</h2>
+        <p class="texto">Cada quadrinho mostra onde a rede encontrou uma forma que aprendeu sozinha. Quanto mais escuro, mais forte. Desenhe e veja mudar.</p>
+      </div>
+      <div class="camadas">
+        <figure><canvas id="visto" class="quadros quadros--um"></canvas><figcaption><strong>O que ela recebe</strong> O desenho em 28 por 28 pontos</figcaption></figure>
+        <figure><canvas id="camada1" class="quadros"></canvas><figcaption><strong>Primeira camada</strong> 16 filtros, que costumam achar linhas e bordas</figcaption></figure>
+        <figure><canvas id="camada2" class="quadros"></canvas><figcaption><strong>Segunda camada</strong> 32 filtros, que combinam as formas da primeira</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="bloco bloco--preto">
+      <h2 id="titulo-prova">Como ela foi na prova</h2>
+      <div class="notas" id="notas"></div>
+      <div class="duas">
+        <div>
+          <h3>O que ela mais acerta e mais erra</h3>
+          <ul class="barras" id="por-classe"></ul>
+        </div>
+        <div>
+          <h3>Trocas mais comuns</h3>
+          <ul class="trocas" id="trocas"></ul>
+          <p class="texto" id="sobre-treino"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloco">
+      <div class="duas">
+        <h2>Treinada do zero, sem custo</h2>
+        <div class="texto">
+          <p>A rede não veio pronta. Um processo automático no GitHub baixa os desenhos do Quick, Draw!, treina, aplica a prova e publica o modelo. Qualquer pessoa pode repetir.</p>
+          <p>Aqui na página, a conta é feita em JavaScript, sem biblioteca de IA. Seu desenho não sai do aparelho.</p>
+          <p><strong>Os limites:</strong> ela só conhece 30 coisas e sempre dá um palpite, mesmo se você desenhar outra. E aprendeu com rabiscos feitos em até 20 segundos, então um desenho caprichado pode confundir.</p>
+        </div>
+      </div>
+      <h3 class="titulo-lista">As 30 coisas que ela conhece</h3>
+      <p class="conhecidas" id="conhecidas"></p>
+    </section>
+  </main>
+  <footer>
+    <p>Projeto de estudo de <a href="https://github.com/isaac-cms">Isaac Cardoso</a></p>
+    <p>Desenhos: <a href="https://github.com/googlecreativelab/quickdraw-dataset">Quick, Draw!</a>, do Google, licença CC BY 4.0</p>
+    <p><a href="https://github.com/isaac-cms/desenhe-que-eu-adivinho">Ver o código</a></p>
+  </footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
